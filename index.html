@@ -313,10 +313,10 @@
                 </div>
                 <div class="meta-item">
                     <div class="meta-label">Equipo</div>
-                    <div class="meta-value">Wilfredo Alexander Olmedo Portillo - OP26002</div>
-                    <div class="meta-value">José Roberto Martinez Rivera - MR26052</div>
-                    <div class="meta-value">Dania Celina Rosales Barrera - RB20020</div>
-                    <div class="meta-value">Miguel Enrique Portillo Hernández - PH26023</div>
+                    <div class="meta-value">Analista de QA: Wilfredo Alexander Olmedo Portillo - OP26002</div>
+                    <div class="meta-value">Desarrollador: José Roberto Martinez Rivera - MR26052</div>
+                    <div class="meta-value">Analista de QA: Dania Celina Rosales Barrera - RB20020</div>
+                    <div class="meta-value">Documentador: Miguel Enrique Portillo Hernández - PH26023</div>
                 </div>
             </div>
         </header>
@@ -324,7 +324,7 @@
         <main>
             <h2>1. Introducción y Enfoque PHVA</h2>
             
-            <h3>1.1 Justificación Técnica</h3>
+            <h3>1.1 Justificación Técnica <small>(Responsable: José Roberto Martinez Rivera - Desarrollador)</small></h3>
             <p>ReAmped es un reproductor de audio nativo de escritorio multiplataforma desarrollado íntegramente en Rust, cuyo propósito central es garantizar el mínimo consumo de recursos del sistema, alto rendimiento en tiempo real y fidelidad musical extrema.</p>
             
             <div class="highlight">
@@ -337,14 +337,14 @@
                 </ul>
             </div>
 
-            <h3>1.2 Objetivos del Sistema</h3>
+            <h3>1.2 Objetivos del Sistema <small>(Responsable: José Roberto Martinez Rivera - Desarrollador)</small></h3>
             <ol>
                 <li>Garantizar que la carga e indexación de librerías no bloquee la UI</li>
                 <li>Proveer retroalimentación visual ante archivos corruptos o formatos no soportados</li>
                 <li>Ofrecer UI coherente, minimalista y adaptable (paleta dinámica según portada de canción, ordenada por luminosidad)</li>
             </ol>
 
-            <h3>1.3 Métricas de Calidad (ISO/IEC 25010)</h3>
+            <h3>1.3 Métricas de Calidad (ISO/IEC 25010) <small>(Responsable: Dania Celina Rosales Barrera - Analista de QA)</small></h3>
             <table>
                 <thead>
                     <tr>
@@ -374,7 +374,7 @@
 
             <hr>
 
-            <h2>2. Gestión de Configuración de Software (SCM)</h2>
+            <h2>2. Gestión de Configuración de Software (SCM) <small>(Responsable: Miguel Enrique Portillo Hernández - Documentador)</small></h2>
             
             <h3>2.1 Líneas Base</h3>
             <div class="section">
@@ -433,7 +433,7 @@
 
             <hr>
 
-            <h2>3. Experiencia de Usuario (UX/UI)</h2>
+            <h2>3. Experiencia de Usuario (UX/UI) <small>(Responsable: José Roberto Martinez Rivera - Desarrollador)</small></h2>
             
             <h3>3.1 Evaluación Heurística (Nielsen)</h3>
             <p><strong>Hallazgos en Versión A:</strong></p>
@@ -461,14 +461,14 @@
 
             <hr>
 
-            <h2>4. Estrategias de Pruebas</h2>
+            <h2>4. Estrategias de Pruebas <small>(Responsable: Wilfredo Alexander Olmedo Portillo - Analista de QA)</small></h2>
             
             <h3>4.1 Niveles de Automatización</h3>
             <ul>
-                <li><strong>Nivel 1:</strong> Pruebas unitarias del motor de audio</li>
-                <li><strong>Nivel 2:</strong> Pruebas de integración entre módulos</li>
-                <li><strong>Nivel 3:</strong> Pruebas de regresión automatizadas en CI</li>
-                <li><strong>Nivel 4:</strong> Benchmarking de desempeño</li>
+                <li><strong>Nivel 1:</strong> Pruebas unitarias del motor de audio (Decodificadores, Buffers y Sanitización)</li>
+                <li><strong>Nivel 2:</strong> Pruebas de integración entre módulos (Persistencia, SQLite y Sistema de Archivos)</li>
+                <li><strong>Nivel 3:</strong> Pruebas de regresión automatizadas en CI (Validación de locks y fugas de descriptores)</li>
+                <li><strong>Nivel 4:</strong> Benchmarking de desempeño (Carga masiva de archivos y consumo de memoria)</li>
             </ul>
 
             <h3>4.2 Matriz de Pruebas</h3>
@@ -485,17 +485,45 @@
                 <tbody>
                     <tr>
                         <td><code>CP-01</code></td>
-                        <td>Caja Negra</td>
-                        <td>Cargar .flac con cabecera corrupta</td>
-                        <td>Alerta visual, audio continúa</td>
+                        <td>Caja Negra (Robustez)</td>
+                        <td>Cargar archivo .flac con cabecera corrupta.</td>
+                        <td>Alerta visual controlada, el audio continúa o se detiene sin colapsar la app.</td>
                         <td><span class="status-pass">✓ Pasa</span></td>
                     </tr>
                     <tr>
                         <td><code>CP-02</code></td>
-                        <td>Usabilidad/Desempeño</td>
-                        <td>Indexar 8,500 archivos</td>
-                        <td>UI responsiva, onda en ≤ 2s</td>
-                        <td><span class="status-fail">✗ Falla #404</span></td>
+                        <td>Desempeño / Concurrencia</td>
+                        <td>Indexar 8,500 archivos simultáneamente.</td>
+                        <td>UI responsiva, renderizado de onda en ≤ 2s.</td>
+                        <td><span class="status-fail">✗ Falla #Issue-404</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>CP-03</code></td>
+                        <td>Carga / Gestión de Memoria</td>
+                        <td>Decodificar archivo de audio local > 500MB (e.g., Podcast largo).</td>
+                        <td>Procesamiento mediante buffer limitado; consumo de RAM estable sin fugas ni OOM crashes.</td>
+                        <td><span class="status-fail">✗ Falla #Issue-512</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>CP-04</code></td>
+                        <td>Integración / Concurrencia</td>
+                        <td>Escritura simultánea en el archivo de caché local desde dos instancias de la app.</td>
+                        <td>Sincronización inter-procesos correcta mediante locks; 0% de corrupción en búsquedas.</td>
+                        <td><span class="status-fail">✗ Falla #Issue-687</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>CP-05</code></td>
+                        <td>Seguridad / Regresión</td>
+                        <td>Inyección de caracteres especiales y wildcards en filtros de búsqueda.</td>
+                        <td>Sanitización estricta de strings; consultas SQLite seguras sin excepciones en endpoints.</td>
+                        <td><span class="status-pending">⚠ Pendiente Revisión #Issue-891</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>CP-06</code></td>
+                        <td>Estrés / Recursos del SO</td>
+                        <td>Abrir y cerrar de forma iterativa > 1,000 archivos temporales en procesamiento.</td>
+                        <td>Liberación inmediata de file handles; uso de descriptores del SO por debajo del límite.</td>
+                        <td><span class="status-fail">✗ Falla #Issue-1003</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -505,23 +533,43 @@
                 Bajo carga masiva (&gt;5,000 archivos), el hilo de indexación genera contención de recursos con la UI, provocando bloqueos perceptibles. <strong>Renderizado tardó 4.5s en lugar de 2s.</strong>
             </div>
 
+            <h3>4.4 Bug #Issue-512</h3>
+            <div class="highlight">
+                Al decodificar archivos de audio localmente, si el archivo era demasiado grande, el uso de RAM se elevaba proporcionalmente al tamaño del archivo <strong>sin buffer limitado</strong>. Archivos &gt;500MB causaban <strong>consumo de 1.2GB de RAM</strong> e incluso crashes por out-of-memory. <strong>Impacto: imposibilidad de procesar audios de podcast o música larga.</strong>
+            </div>
+
+            <h3>4.5 Bug #Issue-687</h3>
+            <div class="highlight">
+                La persistencia de caché local no sincronizaba correctamente entre múltiples instancias de la aplicación en el mismo dispositivo. Dos procesos escribiendo al mismo archivo de índice causaron <strong>corrupción de datos en 0.3% de búsquedas</strong>. El lock de archivo no contemplaba operaciones parciales. <strong>Requerido: mecanismo de sincronización inter-procesos renovado.</strong>
+            </div>
+
+            <h3>4.6 Bug #Issue-891</h3>
+            <div class="highlight">
+                Validación insuficiente en filtros de búsqueda permitió inyección de caracteres especiales que quebraron consultas SQL contra la BD local (SQLite), causando <strong>excepciones en 2 endpoints de búsqueda</strong>. La función de sanitización omitió el escape de comillas y operadores wildcard. <strong>Severidad: alta. Parches aplicados; revisión de queries pendiente.</strong>
+            </div>
+
+            <h3>4.7 Bug #Issue-1003</h3>
+            <div class="highlight">
+                Liberación incompleta de file handles al cerrar archivos temporales durante procesamiento. En operaciones con &gt;1,000 archivos, <strong>se agotaban los descriptores de archivo del SO</strong> (límite típico: 1,024), bloqueando nuevas operaciones. <strong>Resultado: degradación progresiva de responsividad hasta requerir reinicio de la aplicación.</strong>
+            </div>
+
             <hr>
 
             <h2>5. Lecciones Aprendidas</h2>
             
-            <h3>5.1 Perspectiva del Desarrollador</h3>
-            <p>La refactorización del núcleo hacia un modelo asíncrono representó el desafío técnico más significativo. Se requieren múltiples iteraciones de diseño para alcanzar la estabilidad. El bug #Issue-404 evidencia que la separación entre indexación masiva y cola de tareas de UI no es completa bajo estrés.</p>
+            <h3>5.1 Perspectiva del Desarrollador <small>(Responsable: José Roberto Martinez Rivera - Desarrollador)</small></h3>
+            <p>La refactorización del núcleo hacia un modelo asíncrono representó el desafío técnico más significativo. Se requieren múltiples iteraciones de diseño para alcanzar la estabilidad. El bug #Issue-404 evidencia que la separación entre indexación masiva y cola de tareas de UI no es completa bajo estrés. Asimismo, la gestión crítica de recursos del sistema (bloqueos de archivos en multi-instancia e instanciación de descriptores de archivos) demuestra la necesidad de implementar guards estrictos basados en RAII para asegurar la liberación de recursos.</p>
 
-            <h3>5.2 Perspectiva del Analista de QA</h3>
-            <p>El boundary testing fue determinante para exponer el defecto. Se recomienda adoptar SLOs escalonados:</p>
+            <h3>5.2 Perspectiva del Analista de QA <small>(Responsable: Dania Celina Rosales Barrera - Analista de QA)</small></h3>
+            <p>El boundary testing y las pruebas de estrés destructivas fueron determinantes para exponer los defectos de desbordamiento de memoria y agotamiento de descriptores del SO. Se recomienda adoptar SLOs escalonados y expandir la automatización de nivel 3 para incluir análisis estático de queries SQL y pruebas fuzzing en los campos de entrada de búsqueda.</p>
             <ul>
                 <li><strong>SLO Óptimo:</strong> ≤1,000 archivos en ≤ 1s</li>
                 <li><strong>SLO Aceptable:</strong> ≤5,000 archivos en ≤ 2s</li>
                 <li><strong>SLO Degradado:</strong> &gt;5,000 archivos con barra de progreso</li>
             </ul>
 
-            <h3>5.3 Perspectiva del Documentador</h3>
-            <p>Mantener correspondencia entre cambios registrados y líneas base requiere disciplina. Se recomienda adoptar una matriz de trazabilidad formal integrada en el repositorio como artefacto versionado.</p>
+            <h3>5.3 Perspectiva del Documentador <small>(Responsable: Miguel Enrique Portillo Hernández - Documentador)</small></h3>
+            <p>Mantener correspondencia entre cambios registrados y líneas base requiere disciplina. Se recomienda adoptar una matriz de trazabilidad formal integrada en el repositorio como artefacto versionado, enlazando directamente cada ID de caso de prueba (`CP-XX`) con los identificadores de issues del repositorio.</p>
 
             <hr>
 
