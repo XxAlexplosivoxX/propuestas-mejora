@@ -37,8 +37,9 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1300px;
             margin: 0 auto;
+            overflow-x: hidden;
         }
 
         header {
@@ -62,7 +63,7 @@
 
         .meta {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(540px, 1.5fr));
             gap: 1.5rem;
             margin-top: 1.5rem;
         }
@@ -149,9 +150,10 @@
 
         table {
             width: 100%;
+            min-width: 800px;
             border-collapse: collapse;
             margin: 2rem 0;
-            overflow-x: auto;
+            overflow: scroll;
         }
 
         th {
@@ -267,6 +269,10 @@
             text-align: center;
         }
 
+        .scrollable {
+            overflow-x: scroll;
+        }
+
         @media print {
             body {
                 background: white;
@@ -345,32 +351,34 @@
             </ol>
 
             <h3>1.3 Métricas de Calidad (ISO/IEC 25010) <small>(Responsable: Dania Celina Rosales Barrera - Analista de QA)</small></h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Característica</th>
-                        <th>Subcaracterística</th>
-                        <th>Métrica Operacional</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Eficiencia de Desempeño</strong></td>
-                        <td>Comportamiento temporal</td>
-                        <td>Latencia de audio ≤ 20 ms; indexación ≤ 2 s para 10K pistas</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Usabilidad</strong></td>
-                        <td>Estética de UI</td>
-                        <td>Satisfacción ≥ 4.0/5.0; coherencia visual independiente del género</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Fiabilidad</strong></td>
-                        <td>Tolerancia a fallos</td>
-                        <td>100% operativo ante archivos corruptos sin pánico</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="scrollable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Subcaracterística</th>
+                            <th>Métrica Operacional</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Eficiencia de Desempeño</strong></td>
+                            <td>Comportamiento temporal</td>
+                            <td>Latencia de audio ≤ 20 ms; indexación ≤ 2 s para 10K pistas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Usabilidad</strong></td>
+                            <td>Estética de UI</td>
+                            <td>Satisfacción ≥ 4.0/5.0; coherencia visual independiente del género</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fiabilidad</strong></td>
+                            <td>Tolerancia a fallos</td>
+                            <td>100% operativo ante archivos corruptos sin pánico</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <hr>
 
@@ -400,36 +408,38 @@
             </div>
 
             <h3>2.3 Tabla de Control de Cambios</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Línea Base Afectada</th>
-                        <th>Descripción</th>
-                        <th>Estado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><code>CCB-001</code></td>
-                        <td>LB2 → LB3</td>
-                        <td>Migración de indexación de síncrono a asíncrono</td>
-                        <td><span class="status-pass">✓ Aprobado</span></td>
-                    </tr>
-                    <tr>
-                        <td><code>CCB-002</code></td>
-                        <td>LB2 → LB3</td>
-                        <td>Reemplazo de sistema de renderizado con aceleración por hardware</td>
-                        <td><span class="status-pass">✓ Aprobado</span></td>
-                    </tr>
-                    <tr>
-                        <td><code>CCB-003</code></td>
-                        <td>LB3</td>
-                        <td>Propuesta de soporte OGG Vorbis</td>
-                        <td><span class="status-fail">✗ Rechazado</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="scrollable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Línea Base Afectada</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>CCB-001</code></td>
+                            <td>LB2 → LB3</td>
+                            <td>Migración de indexación de síncrono a asíncrono</td>
+                            <td><span class="status-pass">✓ Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>CCB-002</code></td>
+                            <td>LB2 → LB3</td>
+                            <td>Reemplazo de sistema de renderizado con aceleración por hardware</td>
+                            <td><span class="status-pass">✓ Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>CCB-003</code></td>
+                            <td>LB3</td>
+                            <td>Propuesta de soporte OGG Vorbis</td>
+                            <td><span class="status-fail">✗ Rechazado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <hr>
 
@@ -472,61 +482,63 @@
             </ul>
 
             <h3>4.2 Matriz de Pruebas</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Tipo</th>
-                        <th>Entrada / Acción</th>
-                        <th>Esperado</th>
-                        <th>Estado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><code>CP-01</code></td>
-                        <td>Caja Negra (Robustez)</td>
-                        <td>Cargar archivo .flac con cabecera corrupta.</td>
-                        <td>Alerta visual controlada, el audio continúa o se detiene sin colapsar la app.</td>
-                        <td><span class="status-pass">✓ Pasa</span></td>
-                    </tr>
-                    <tr>
-                        <td><code>CP-02</code></td>
-                        <td>Desempeño / Concurrencia</td>
-                        <td>Indexar 8,500 archivos simultáneamente.</td>
-                        <td>UI responsiva, renderizado de onda en ≤ 2s.</td>
-                        <td><span class="status-fail">✗ Falla #Issue-404</span></td>
-                    </tr>
-                    <tr>
-                        <td><code>CP-03</code></td>
-                        <td>Carga / Gestión de Memoria</td>
-                        <td>Decodificar archivo de audio local > 500MB (e.g., Podcast largo).</td>
-                        <td>Procesamiento mediante buffer limitado; consumo de RAM estable sin fugas ni OOM crashes.</td>
-                        <td><span class="status-fail">✗ Falla #Issue-512</span></td>
-                    </tr>
-                    <tr>
-                        <td><code>CP-04</code></td>
-                        <td>Integración / Concurrencia</td>
-                        <td>Escritura simultánea en el archivo de caché local desde dos instancias de la app.</td>
-                        <td>Sincronización inter-procesos correcta mediante locks; 0% de corrupción en búsquedas.</td>
-                        <td><span class="status-fail">✗ Falla #Issue-687</span></td>
-                    </tr>
-                    <tr>
-                        <td><code>CP-05</code></td>
-                        <td>Seguridad / Regresión</td>
-                        <td>Inyección de caracteres especiales y wildcards en filtros de búsqueda.</td>
-                        <td>Sanitización estricta de strings; consultas SQLite seguras sin excepciones en endpoints.</td>
-                        <td><span class="status-pending">⚠ Pendiente Revisión #Issue-891</span></td>
-                    </tr>
-                    <tr>
-                        <td><code>CP-06</code></td>
-                        <td>Estrés / Recursos del SO</td>
-                        <td>Abrir y cerrar de forma iterativa > 1,000 archivos temporales en procesamiento.</td>
-                        <td>Liberación inmediata de file handles; uso de descriptores del SO por debajo del límite.</td>
-                        <td><span class="status-fail">✗ Falla #Issue-1003</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="scrollable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tipo</th>
+                            <th>Entrada / Acción</th>
+                            <th>Esperado</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>CP-01</code></td>
+                            <td>Caja Negra (Robustez)</td>
+                            <td>Cargar archivo .flac con cabecera corrupta.</td>
+                            <td>Alerta visual controlada, el audio continúa o se detiene sin colapsar la app.</td>
+                            <td><span class="status-pass">✓ Pasa</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>CP-02</code></td>
+                            <td>Desempeño / Concurrencia</td>
+                            <td>Indexar 8,500 archivos simultáneamente.</td>
+                            <td>UI responsiva, renderizado de onda en ≤ 2s.</td>
+                            <td><span class="status-fail">✗ Falla #Issue-404</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>CP-03</code></td>
+                            <td>Carga / Gestión de Memoria</td>
+                            <td>Decodificar archivo de audio local > 500MB (e.g., Podcast largo).</td>
+                            <td>Procesamiento mediante buffer limitado; consumo de RAM estable sin fugas ni OOM crashes.</td>
+                            <td><span class="status-fail">✗ Falla #Issue-512</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>CP-04</code></td>
+                            <td>Integración / Concurrencia</td>
+                            <td>Escritura simultánea en el archivo de caché local desde dos instancias de la app.</td>
+                            <td>Sincronización inter-procesos correcta mediante locks; 0% de corrupción en búsquedas.</td>
+                            <td><span class="status-fail">✗ Falla #Issue-687</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>CP-05</code></td>
+                            <td>Seguridad / Regresión</td>
+                            <td>Inyección de caracteres especiales y wildcards en filtros de búsqueda.</td>
+                            <td>Sanitización estricta de strings; consultas SQLite seguras sin excepciones en endpoints.</td>
+                            <td><span class="status-pending">⚠ Pendiente Revisión #Issue-891</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>CP-06</code></td>
+                            <td>Estrés / Recursos del SO</td>
+                            <td>Abrir y cerrar de forma iterativa > 1,000 archivos temporales en procesamiento.</td>
+                            <td>Liberación inmediata de file handles; uso de descriptores del SO por debajo del límite.</td>
+                            <td><span class="status-fail">✗ Falla #Issue-1003</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h3>4.3 Bug #Issue-404</h3>
             <div class="highlight">
